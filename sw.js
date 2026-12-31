@@ -186,7 +186,7 @@ const FILES = {
 "data/syn/8.js": "ae2ec59976ba",
 "data/syn/9.js": "77f01a5a6934",
 "data/syn/titles.js": "fe9153234a99",
-"data/version.js": "a5e24fee202a",
+"data/version.js": "1f62839b19a5",
 "favicon.ico": "ac4367a46899",
 "fonts/IBMPlexSansArabic-400-arabic.woff2": "6010e7fd0dce",
 "fonts/IBMPlexSansArabic-400-latin.woff2": "9ed8dcb02e6c",
