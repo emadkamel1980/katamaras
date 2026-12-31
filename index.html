@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>القطمارس القبطي</title>
+<meta name="description" content="القطمارس القبطي باللغة العربية: قراءات الكنيسة القبطية الأرثوذكسية لكل يوم من السنة، مع الكتاب المقدس والسنكسار والخولاجي والأجبية وصلوات أسبوع الآلام والمناسبات.">
+<meta name="author" content="م. عماد كامل عبده إسكندر">
+<meta name="application-name" content="القطمارس">
+<meta name="apple-mobile-web-app-title" content="القطمارس">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0C2238">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/icon-180.png" sizes="180x180">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="img/splash.webp" as="image" media="(min-aspect-ratio: 1001/1000)">
+<link rel="preload" href="img/splash-tall.webp" as="image" media="(max-aspect-ratio: 1/1)">
+<style>
+html, body { height: 100%; } body { margin: 0; background: #0C1A2A; }
+#splash { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 42%, #3A2412, #150B06 72%); color: #F1D59A; font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; transition: opacity .22s; }
+#splash.end { opacity: 0; } #splash .pic { position: relative; width: min(780px, 80vw, calc((100vh - 40px) * 16 / 9)); aspect-ratio: 16 / 9; border-radius: 26px; overflow: hidden; background: url(img/splash.webp) center / cover; box-shadow: 0 24px 70px rgba(0, 0, 0, .55); }
+#splash .bar { position: absolute; inset: auto 7% 3.8%; height: max(5px, 1.4%); border-radius: 5px; background: rgba(20, 10, 5, .59); overflow: hidden; } #splash i { display: block; width: 0; height: 100%; border-radius: 5px; background: linear-gradient(#FFE29E, #C9943E); }
+#splash .cap { display: none; } #splash .err { margin: 18px 20px 0; text-align: center; font-size: 16px; line-height: 1.8; } #splash .err button { display: block; margin: 12px auto 0; min-height: 46px; padding: 0 26px; border: 0; border-radius: 23px; background: #E9B44C; color: #0C2238; font: 600 16px 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; }
+@media (max-aspect-ratio: 1/1) {
+  #splash { justify-content: flex-start; background: #150B06; } #splash .pic { flex: none; width: auto; height: min(62vh, calc(100vw / .782)); aspect-ratio: .782; border-radius: 0; box-shadow: none; overflow: visible; background: none; }
+  #splash .pic::before { content: ''; position: absolute; inset: 0; background: url(img/splash-tall.webp) center / cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(#000 78%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(#000 78%, transparent); mask-composite: intersect; }
+  #splash .cap { display: block; position: absolute; inset: 100% -20vw auto; text-align: center; font-family: 'Scheherazade New', 'Traditional Arabic', serif; font-weight: 700; font-size: clamp(34px, 10vw, 60px); line-height: 1.5; } #splash .bar { inset: auto 4% calc(clamp(34px, 10vw, 60px) * -2.2); height: 7px; background: rgba(255, 226, 158, .18); } #splash .err { margin-top: calc(clamp(34px, 10vw, 60px) * 2.6); }
+}
+</style>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="splash" role="progressbar" aria-label="جارٍ فتح القطمارس القبطي" aria-valuemin="0" aria-valuemax="100"><div class="pic"><div class="cap">القطمارس القبطي</div><div class="bar"><i></i></div></div></div>
+<noscript><p style="position: fixed; inset: auto 0 0; z-index: 10; margin: 0; padding: 20px; text-align: center; background: #FBEBCB; font-family: Tahoma, sans-serif">يحتاج القطمارس القبطي إلى تشغيل JavaScript في المتصفح.</p></noscript>
+<div id="app" inert>
+<header id="bar"><div class="t"><img src="img/icon-32.png" alt="" width="22" height="22"><strong>القطمارس القبطي</strong><span id="where"></span></div><button data-about>عن البرنامج</button></header>
+<header id="mbar"><div class="mt"><strong id="mtitle"></strong><span id="msub"></span></div><button id="mtools" aria-label="خيارات القراءة" aria-expanded="false" hidden><span aria-hidden="true"><small>أ</small> أ</span></button><button id="mindex" aria-expanded="false" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="i0" d="M20 6h-1M15.500 6H4M20 12h-1M15.500 12H4M20 18h-1M15.500 18H4"/><path class="i1" d="M6 6l12 12M18 6L6 18"/></svg><span></span></button></header>
+<div id="body"><nav id="nav" aria-label="أقسام البرنامج"></nav><main id="main"></main></div>
+<div id="tabs" role="navigation" aria-label="التنقل السريع"></div>
+</div>
+<div id="over" hidden><div id="dialog" role="dialog" aria-modal="true" aria-labelledby="dtitle"></div></div>
+<div id="stage"></div>
+<script src="data/version.js"></script><script src="js/zip.js"></script><script src="js/find.js"></script><script src="js/rt.js"></script><script src="js/screens.js"></script><script src="js/cal.js"></script><script src="js/app.js"></script><script src="js/read.js"></script><script src="js/books.js"></script>
+</body>
+</html>

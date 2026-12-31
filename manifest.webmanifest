@@ -1,0 +1,24 @@
+{
+  "name": "القطمارس القبطي",
+  "short_name": "القطمارس",
+  "description": "قراءات الكنيسة القبطية الأرثوذكسية لكل يوم من السنة، مع الكتاب المقدس والسنكسار والخولاجي والأجبية وصلوات أسبوع الآلام والمناسبات، باللغة العربية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#150B06",
+  "theme_color": "#0C2238",
+  "categories": ["books", "education"],
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "قراءات اليوم", "url": "./#Reader", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "الأجبية", "url": "./#Agpeya", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "البحث", "url": "./#Search", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
