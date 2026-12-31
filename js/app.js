@@ -4,13 +4,13 @@
   'use strict';
   const Q = new URLSearchParams(location.search), C = window.Cal, $ = (i) => document.getElementById(i), B = document.body.classList;
   const NAV = [['القراءة', [['Main', 'اليوم', '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M12 12v6M9.5 14.5h5"/>'], ['Reader', 'القراءات', '<path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/>'], ['Calendar', 'التقويم', '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7.5 13h1M11.5 13h1M15.5 13h1M7.5 17h1M11.5 17h1"/>']]],
-    ['الكتب', [['Bible', 'الكتاب المقدس', '<path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M4 18.5a2 2 0 0 1 2-1.5h13M12 6v7M9.5 8.500h5"/>'], ['Synaxar', 'السنكسار', '<circle cx="12" cy="9" r="3"/><path d="M6.5 21c0-4 2.200-6 5.500-6s5.500 2 5.500 6"/><path d="M6 9a6 6 0 0 1 12 0"/>'], ['Prayers', 'الخولاجي', '<path d="M12 3v18M7 8h10"/><path d="M12 3l-1.5 1.5M12 3l1.5 1.5M7 8l1.5-1.5M7 8l1.5 1.5M17 8l-1.5-1.5M17 8l-1.5 1.5"/>'], ['Agpeya', 'الأجبية', '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v4M4.6 9.6l2.2 2.2M19.4 9.6l-2.2 2.2"/>'], ['Library', 'المكتبة', '<path d="M5 4h4v16H5zM9 4h4v16H9z"/><path d="M14.5 5.2l3.8-1 3.9 15-3.8 1z"/>']]],
+    ['الكتب', [['Bible', 'الكتاب المقدس', '<path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M4 18.5a2 2 0 0 1 2-1.5h13M12 6v7M9.5 8.500h5"/>'], ['Synaxar', 'السنكسار', '<circle cx="12" cy="9" r="3"/><path d="M6.5 21c0-4 2.200-6 5.500-6s5.500 2 5.500 6"/><path d="M6 9a6 6 0 0 1 12 0"/>'], ['Difnar', 'الدفنار', '<path d="M9 17.500V5l10-2v12.500"/><path d="M9 9l10-2"/><circle cx="6.5" cy="17.500" r="2.5"/><circle cx="16.500" cy="15.500" r="2.5"/>'], ['Prayers', 'الخولاجي', '<path d="M12 3v18M7 8h10"/><path d="M12 3l-1.5 1.5M12 3l1.5 1.5M7 8l1.5-1.5M7 8l1.5 1.5M17 8l-1.5-1.5M17 8l-1.5 1.5"/>'], ['Agpeya', 'الأجبية', '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v4M4.6 9.6l2.2 2.2M19.4 9.6l-2.2 2.2"/>'], ['Library', 'المكتبة', '<path d="M5 4h4v16H5zM9 4h4v16H9z"/><path d="M14.5 5.2l3.8-1 3.9 15-3.8 1z"/>']]],
     ['مواسم الكنيسة', [['Pascha', 'أسبوع الآلام', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'], ['Occasions', 'المناسبات', '<path d="M12 3c3.2 4 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0C6.5 9.6 8.8 7 12 3z"/><path d="M4 21h16"/>']]],
     ['الأدوات', [['Search', 'البحث', '<circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21"/>'], ['Present', 'شاشة العرض', '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>'], ['Print', 'الطباعة', '<path d="M7 9V3h10v6M7 17H4V9h16v8h-3"/><path d="M7 14h10v7H7z"/>']]]];
   const NAMES = {}, ICON = {}; NAV.forEach((g) => g[1].forEach((x) => { NAMES[x[0]] = x[1]; ICON[x[0]] = x[2]; }));
   const TABS = ['Main', 'Reader', 'Bible', 'Search'], svg = (d) => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   // the pages that show one text with an index beside it; on a small screen the index is a page of its own, under this name
-  const INDEX = { Reader: 'القراءات', Bible: 'الأسفار', Synaxar: 'الأيام', Prayers: 'الفهرس', Agpeya: 'السواعي', Occasions: 'الخدمات', Pascha: 'السواعي' };
+  const INDEX = { Reader: 'القراءات', Bible: 'الأسفار', Synaxar: 'الأيام', Difnar: 'الأيام', Prayers: 'الفهرس', Agpeya: 'السواعي', Occasions: 'الخدمات', Pascha: 'السواعي' };
   const small = matchMedia('(max-width: 899px), (max-height: 500px) and (orientation: landscape)'), fine = matchMedia('(hover: hover) and (pointer: fine)'), alone = matchMedia('(display-mode: standalone)');
   let prefs = {}; try { prefs = JSON.parse(localStorage.getItem('katameros') || '{}'); } catch (e) { prefs = {}; }
   const today = () => { const p = (Q.get('now') || '').split('-').map(Number); if (p.length === 3) return C.fromG(p[0], p[1], p[2]); const t = new Date(); return C.fromG(t.getFullYear(), t.getMonth() + 1, t.getDate()); };
@@ -89,7 +89,7 @@
     if (n === 'Main') return n + (day ? '/' + day : '');
     if (n === 'Reader' || n === 'Print' || n === 'Present') return n + (App.src ? '/f' + App.src.f + '/' + App.src.b : day || App.at ? '/' + (day || iso(App.j)) : '') + (App.at ? '/' + App.at : '');
     if (n === 'Bible') return n + (s.r >= 0 || s.r === -2 ? '' : '/' + (s.b + 1) + '/' + s.c + (s.v ? '/' + s.v : ''));
-    if (n === 'Synaxar') return n + '/' + (s.m + 1) + '/' + (s.d + 1);
+    if (n === 'Synaxar' || n === 'Difnar') return n + '/' + (s.m + 1) + '/' + (s.d + 1);
     if (n === 'Prayers') return n + (s.at ? '/' + s.s + '/' + s.at[s.s] : ''); if (n === 'Agpeya') return n + '/' + s.h; if (n === 'Occasions') return n + (s.at ? '/' + s.s + '/' + s.at[s.s] : '');
     if (n === 'Pascha') return n + (s.v === 'h' ? '/h/' + s.r + '/' + s.h : '/p/' + s.i); if (n === 'Calendar') return n + (s.j === App.now ? '' : '/' + iso(s.j)); if (n === 'Search') return n + '/' + encodeURIComponent(s.q); return n;
   }
@@ -100,7 +100,7 @@
     if (n === 'Main' && fromIso(a)) App.day(fromIso(a));
     if (n === 'Reader' || n === 'Print' || n === 'Present') { const f = /^f(\d+(?:\.\d+)?)$/.exec(a || ''), F = f && App.meta.files[f[1]]; if (F && F.b[i(b, 1e4)]) { App.file(f[1], i(b, 1e4), i(c, 1e4)); } else if (fromIso(a)) { App.day(fromIso(a)); App.at = i(b, 1e4); } return [n]; }
     if (n === 'Bible' && a) { const k = Math.min(73, Math.max(1, i(a, 73))) - 1; return [n, { b: k, c: Math.max(1, i(b, App.meta.B[k][3])), v: i(c, 200) }]; }
-    if (n === 'Synaxar' && a) { const m = Math.max(1, i(a, 13)); return [n, { m: m - 1, d: Math.max(1, i(b, m === 13 ? 6 : 30)) - 1 }]; }
+    if ((n === 'Synaxar' || n === 'Difnar') && a) { const m = Math.max(1, i(a, 13)); return [n, { m: m - 1, d: Math.max(1, i(b, m === 13 ? 6 : 30)) - 1 }]; }
     if (n === 'Prayers' && a) return [n, { s: a, n: i(b, 1e4) }]; if (n === 'Agpeya' && a) return [n, { h: i(a, 20) }]; if (n === 'Occasions' && a) return [n, { s: i(a, 50), i: i(b, 200) }];
     if (n === 'Pascha' && a) return [n, a === 'p' ? { v: 'p', i: i(b, 5) } : { v: 'h', r: i(b, 20), h: i(c, 5) }]; if (n === 'Calendar' && fromIso(a)) return [n, { j: fromIso(a) }];
     if (n === 'Search' && a) { let q = ''; try { q = decodeURIComponent(p.slice(1).join('/')); } catch (e) { q = ''; } return [n, { q }]; } return [n];
@@ -110,7 +110,7 @@
     if (layers.length) { hide(layers.pop()); address(); return; }
     const s = e.state, id = s ? s.id : -1; if (id === cur) { address(); return; } keep(); const h = past[id];
     if (!h) { cur = s ? id : ++last; if (!s) history.replaceState({ id: cur }, ''); const [n, o] = read(location.hash); if (o) { const S = App.screen(n); S.arrive ? S.arrive(o) : Object.assign(S.state, o); } open(n); return; }
-    cur = id; App.j = h.j; App.src = h.src; App.at = h.at; const S = App.screen(h.name); Object.assign(S.state, h.st); if (h.name === 'Synaxar') S.at = App.j; S.last = undefined; open(h.name); $('main').scrollTop = h.y;
+    cur = id; App.j = h.j; App.src = h.src; App.at = h.at; const S = App.screen(h.name); Object.assign(S.state, h.st); if (h.name === 'Synaxar' || h.name === 'Difnar') S.at = App.j; S.last = undefined; open(h.name); $('main').scrollTop = h.y;
   });
 
   // puts a page in its place
@@ -169,9 +169,9 @@
   App.start = async () => {
     const wait = App.isExt || Q.has('fast') ? null : Splash.run(5000); App.version = window.VERSION || { version: '1.0', created: '', createdBuild: '', updated: '', build: '' };
     for (const n of Object.keys(screens)) screens[n].view = RT.compile(window.LAYOUTS[n].trim());
-    const need = [Data.get('meta.gz').then((m) => { App.meta = m; }), Data.get('syn/titles.gz'), font("400 20px 'IBM Plex Sans Arabic'"), font("600 20px 'IBM Plex Sans Arabic'"), font("700 20px 'IBM Plex Sans Arabic'"), font("400 20px 'Scheherazade New'"), font("700 20px 'Scheherazade New'")]; let n = 0; need.forEach((p) => p.then(() => { Splash.part = ++n / need.length; }, () => 0));
+    const need = [Data.get('meta.gz').then((m) => { App.meta = m; }), Data.get('syn/titles.gz'), Data.get('dif/titles.gz'), font("400 20px 'IBM Plex Sans Arabic'"), font("600 20px 'IBM Plex Sans Arabic'"), font("700 20px 'IBM Plex Sans Arabic'"), font("400 20px 'Scheherazade New'"), font("700 20px 'Scheherazade New'")]; let n = 0; need.forEach((p) => p.then(() => { Splash.part = ++n / need.length; }, () => 0));
     // a font that is late does not hold the program
-    await Promise.all(need.slice(0, 2)); await Promise.race([Promise.all(need), new Promise((r) => setTimeout(r, 6000))]);
+    await Promise.all(need.slice(0, 3)); await Promise.race([Promise.all(need), new Promise((r) => setTimeout(r, 6000))]);
     if (App.isExt) { $('splash').remove(); B.add('alone', 'ext'); App.name = 'Present'; now = App.screen('Present'); now.open($('stage')); document.title = 'الشاشة الثانية - القطمارس القبطي'; $('stage').addEventListener('dblclick', () => App.toggleFull()); return; }
     frame(); const [first, o] = Q.get('go') && Object.prototype.hasOwnProperty.call(NAMES, Q.get('go')) ? [Q.get('go')] : read(location.hash); App.go(first === 'Present' ? 'Reader' : first, o); Splash.ready = true;
     if (wait) await wait; else $('splash').remove(); $('app').inert = false; App.started = true; offline();

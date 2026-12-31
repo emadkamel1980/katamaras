@@ -2,7 +2,7 @@
    The page starts this function as a worker and sends it the file of the texts (see Search in books.js). */
 function findWorker() {
   'use strict';
-  const SEC = { 1: 'السنوي', 2: 'السنوي', 3: 'الصوم الكبير', 4: 'أسبوع الآلام', 5: 'الخماسين', 6: 'الأعياد', 8: 'المقدمات', 9: 'المردات' }, KIND = { B: 'الكتاب المقدس', S: 'السنكسار', P: 'الصلوات', H: 'الصلوات', O: 'الصلوات', A: 'الأجبية' };
+  const SEC = { 1: 'السنوي', 2: 'السنوي', 3: 'الصوم الكبير', 4: 'أسبوع الآلام', 5: 'الخماسين', 6: 'الأعياد', 8: 'المقدمات', 9: 'المردات' }, KIND = { B: 'الكتاب المقدس', S: 'السنكسار', D: 'الدفنار', P: 'الصلوات', H: 'الصلوات', O: 'الصلوات', A: 'الأجبية' };
   const nz = (s) => s.replace(/[\u064b-\u0652\u0670\u0640.،؛:!؟«»()\[\]"]/g, '').replace(/[إأآٱ]/g, 'ا').replace(/[ىئ]/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و');
   let got; const file = new Promise((r) => { got = r; }), open = file.then(Zip.text).then((t) => { const D = JSON.parse(t); D.Z = D.E.map((e) => nz(e[1])); return D; });
   onmessage = async (e) => {

@@ -43,27 +43,51 @@
   // titles of honour are written in different ways, so a search looks for the name itself
   const HON = /^(ال)?(انبا|ابا|قديس|قديسه|قديسين|شهيد|شهيده|بابا|مار|اب|بطريرك|اسقف|قمص|قس)$/, MAR = /^مار(?=جرجس|مرقس|مينا|يوحنا|بطرس|بولس|افرام|اسحق|بقطر|تادرس|يعقوب|توما|متي|لوقا)/;
   const words = (q) => { const w = q.split(' ').filter(Boolean), k = w.filter((x) => !HON.test(x)).map((x) => x.replace(MAR, '')); return k.length ? k : w; };
-  class Synaxar extends Book {
-    constructor() { super(); this.state = { m: 0, d: 0, i: 0, q: '', size: this.first }; this.heads = {}; }
+  // The two books that go by the Coptic days, the Synaxarium and the Difnar: the month with its days, the search by name, the day before and after.
+  class Days extends Book {
+    constructor() { super(); this.state = { m: 0, d: 0, i: 0, q: '', size: this.first }; }
     arrive(o) { Object.assign(this.state, { m: o.m, d: o.d, i: o.i || 0, q: '' }); this.at = App.j; this.last = undefined; }
-    head([m, d, i], v) { const k = m + '.' + d + '.' + i; return this.heads[k] || (this.heads[k] = nz((v[m][d][i] || []).join(' ').slice(0, 260))); }
     drawn() {
       const s = this.state, k = [s.m, s.d, s.i, this.has].join('.'); if (k === this.last) return; this.last = k;
       const r = this.tx ? this.tx.querySelectorAll('section')[s.i] : null; if (this.tx) this.tx.scrollTop = r && s.i ? r.offsetTop : 0; if (!App.small()) this.seen();
     }
     seen() { into(this.li, this.li && this.li.querySelector('[aria-pressed="true"]'), 60); }
     go(m, d, i) { this.setState({ m, d, i: i || 0 }); }
-    renderVals() {
-      const s = this.state, T = Data.peek('syn/titles.gz'), t = C.toC(App.now), M0 = t[1] - 1, D0 = t[2] - 1; if (this.at !== App.j) { const c = C.toC(App.j); this.at = App.j; Object.assign(s, { m: c[1] - 1, d: c[2] - 1, i: 0 }); }
-      const mo = this.data('syn/' + s.m + '.gz'), b = mo && mo[s.d], q = nz(s.q), searching = q.length > 1, all = searching ? T.map((_, m) => this.data('syn/' + m + '.gz')) : [], ws = words(q), has = (x) => ws.every((w) => x.includes(w)); this.has = !!b;
-      this.all = this.all || [].concat(...T.map((ds, m) => [].concat(...ds.map((es, d) => es.map((x, i) => [m, d, i, x, nz(x)]).filter((x) => x[3]))))); const found = searching ? [...this.all.filter((x) => has(x[4])), ...(all.every(Boolean) ? this.all.filter((x) => !has(x[4]) && has(this.head(x, all))).map((x) => [...x.slice(0, 4), 1]) : [])] : [];
-      const near = (k) => { let m = s.m, d = s.d + k; if (d < 0) { m = (m + 12) % 13; d = T[m].length - 1; } else if (d >= T[m].length) { m = (m + 1) % 13; d = 0; } return [m, d]; }, nm = ([m, d]) => d + 1 + ' ' + M[m], pv = near(-1), nx = near(1), mv = (k) => () => this.go((s.m + k + 13) % 13, 0);
+    pick(m, d, i) { return () => { App.index(false); this.last = undefined; this.go(m, d, i); }; }
+    turn() { if (this.at !== App.j) { const c = C.toC(App.j); this.at = App.j; Object.assign(this.state, { m: c[1] - 1, d: c[2] - 1, i: 0 }); } return this.state; }
+    frame(T, b, searching) {
+      const s = this.state, t = C.toC(App.now), M0 = t[1] - 1, D0 = t[2] - 1; this.has = !!b;
+      const near = (k) => { let m = s.m, d = s.d + k; if (d < 0) { m = (m + 12) % 13; d = T[m].length - 1; } else if (d >= T[m].length) { m = (m + 1) % 13; d = 0; } return [m, d]; }, pv = near(-1), nx = near(1), mv = (k) => () => this.go((s.m + k + 13) % 13, 0);
       // the date of this day in the present Coptic year; the sixth day of Nasi comes once in four years
       let y = t[0]; while (s.m === 12 && s.d + 1 > C.len(y, 13)) y++;
       return { list: this.list, text: this.text, q: s.q, type: (e) => this.setState({ q: e.target.value }), browse: !searching, ...sizes(this), away: s.m !== M0 || s.d !== D0, todayT: nm([M0, D0]), goToday: () => this.setState({ m: M0, d: D0, i: 0, q: '' }), month: M[s.m], prevMT: M[(s.m + 12) % 13], nextMT: M[(s.m + 1) % 13], prevM: mv(-1), nextM: mv(1),
-        days: T[s.m].map((_, d) => ({ ...look(d === s.d), bg: d === s.d ? '#17406D' : '#F1F5F9', bd: s.m === M0 && d === D0 ? '2px solid #B77900' : '1px solid transparent', t: d + 1, pick: () => this.go(s.m, d) })), listT: searching ? (found.length ? 'نتائج البحث: ' + found.length + (found.length > 200 ? '، يظهر أول 200' : '') : all.every(Boolean) ? 'لا يوجد هذا الاسم في السنكسار' : 'جارٍ البحث…') : 'تذكارات ' + nm([s.m, s.d]),
-        items: searching ? found.slice(0, 200).map(([m, d, i, x, z]) => ({ ...look(m === s.m && d === s.d && i === s.i), t: x, s: nm([m, d]) + (z === 1 ? '، الاسم في أول النص' : ''), pick: () => { App.index(false); this.last = undefined; this.go(m, d, i); } })) : T[s.m][s.d].map((x, i) => ({ ...look(i === s.i), t: x || 'مقدمة اليوم', s: '', pick: () => { App.index(false); this.last = undefined; this.go(s.m, s.d, i); } })),
-        title: nm([s.m, s.d]), when: C.gtext(C.JD(y, s.m + 1, s.d + 1)), wait: b ? '' : this.failed ? 'تعذر فتح هذا الشهر. تأكد من الاتصال بالإنترنت، وستُعاد المحاولة تلقائيًا.' : 'جارٍ فتح الشهر…', entries: (b || []).map((p, i) => ({ t: T[s.m][s.d][i], p })), prev: () => this.go(...pv), next: () => this.go(...nx), prevT: nm(pv), nextT: nm(nx) };
+        days: T[s.m].map((_, d) => ({ ...look(d === s.d), bg: d === s.d ? '#17406D' : '#F1F5F9', bd: s.m === M0 && d === D0 ? '2px solid #B77900' : '1px solid transparent', t: d + 1, pick: () => this.go(s.m, d) })),
+        title: nm([s.m, s.d]), when: C.gtext(C.JD(y, s.m + 1, s.d + 1)), wait: b ? '' : this.failed ? 'تعذر فتح هذا الشهر. تأكد من الاتصال بالإنترنت، وستُعاد المحاولة تلقائيًا.' : 'جارٍ فتح الشهر…', prev: () => this.go(...pv), next: () => this.go(...nx), prevT: nm(pv), nextT: nm(nx) };
+    }
+  }
+  const nm = ([m, d]) => d + 1 + ' ' + M[m], count = (n) => 'نتائج البحث: ' + n + (n > 200 ? '، يظهر أول 200' : '');
+
+  class Synaxar extends Days {
+    constructor() { super(); this.heads = {}; }
+    head([m, d, i], v) { const k = m + '.' + d + '.' + i; return this.heads[k] || (this.heads[k] = nz((v[m][d][i] || []).join(' ').slice(0, 260))); }
+    renderVals() {
+      const s = this.turn(), T = Data.peek('syn/titles.gz');
+      const mo = this.data('syn/' + s.m + '.gz'), b = mo && mo[s.d], q = nz(s.q), searching = q.length > 1, all = searching ? T.map((_, m) => this.data('syn/' + m + '.gz')) : [], ws = words(q), has = (x) => ws.every((w) => x.includes(w));
+      this.all = this.all || [].concat(...T.map((ds, m) => [].concat(...ds.map((es, d) => es.map((x, i) => [m, d, i, x, nz(x)]).filter((x) => x[3]))))); const found = searching ? [...this.all.filter((x) => has(x[4])), ...(all.every(Boolean) ? this.all.filter((x) => !has(x[4]) && has(this.head(x, all))).map((x) => [...x.slice(0, 4), 1]) : [])] : [];
+      return { ...this.frame(T, b, searching), listT: searching ? (found.length ? count(found.length) : all.every(Boolean) ? 'لا يوجد هذا الاسم في السنكسار' : 'جارٍ البحث…') : 'تذكارات ' + nm([s.m, s.d]),
+        items: searching ? found.slice(0, 200).map(([m, d, i, x, z]) => ({ ...look(m === s.m && d === s.d && i === s.i), t: x, s: nm([m, d]) + (z === 1 ? '، الاسم في أول النص' : ''), pick: this.pick(m, d, i) })) : T[s.m][s.d].map((x, i) => ({ ...look(i === s.i), t: x || 'مقدمة اليوم', s: '', pick: this.pick(s.m, s.d, i) })),
+        entries: (b || []).map((p, i) => ({ t: T[s.m][s.d][i], p })) };
+    }
+  }
+
+  // the turuhat of each day; a name is that of the day, or of another occasion of it written before one of its turuhat
+  class Difnar extends Days {
+    renderVals() {
+      const s = this.turn(), T = Data.peek('dif/titles.gz'), mo = this.data('dif/' + s.m + '.gz'), b = mo && mo[s.d], ws = words(nz(s.q)), searching = nz(s.q).length > 1; this.all = this.all || [].concat(...T.map((ds, m) => [].concat(...ds.map((es, d) => es.map(([x, i]) => [m, d, i, x, nz(x)])))));
+      const found = searching ? this.all.filter((x) => ws.every((w) => x[4].includes(w))) : [];
+      return { ...this.frame(T, b, searching), listT: searching ? (found.length ? count(found.length) : 'لا يوجد هذا الاسم في عناوين الدفنار') : 'طروحات ' + nm([s.m, s.d]),
+        items: searching ? found.slice(0, 200).map(([m, d, i, x]) => ({ ...look(m === s.m && d === s.d && i === s.i), t: x, s: nm([m, d]), pick: this.pick(m, d, i) })) : (b ? b.s : []).map((x, i) => ({ ...look(i === s.i), t: x.n, s: (T[s.m][s.d].find((e) => e[1] === i) || [''])[0], pick: this.pick(s.m, s.d, i) })),
+        occ: b ? b.t : [], entries: (b ? b.s : []).map((x) => ({ t: x.n, p: x.p.map(([k, t]) => ({ note: k === '*', text: k !== '*', t })) })), end: !!b };
     }
   }
 
@@ -108,13 +132,14 @@
     }
   }
 
-  const DESC = { 1: 'قراءات كل يوم من أيام السنة القبطية', 2: 'قراءات آحاد كل شهر', 3: 'صوم يونان والاستعداد والأسابيع السبعة', 4: 'من سبت لعازر إلى نبوات ليلة القيامة', 5: 'عيد القيامة وأسابيعه السبعة', 6: 'الأعياد السيدية وغيرها، واللقان والسجدة', 7: 'سير القديسين لكل يوم', 8: 'العبارات المتكررة مع كل قراءة', 9: 'مردات الأيام والأعياد والقديسين والمناسبات', 10: 'رفع البخور والقداسات والقسمة والبصخة', 11: 'السواعي ونصف الليل والصلوات الخاصة' };
+  const DESC = { 1: 'قراءات كل يوم من أيام السنة القبطية', 2: 'قراءات آحاد كل شهر', 3: 'صوم يونان والاستعداد والأسابيع السبعة', 4: 'من سبت لعازر إلى نبوات ليلة القيامة', 5: 'عيد القيامة وأسابيعه السبعة', 6: 'الأعياد السيدية وغيرها، واللقان والسجدة', 7: 'سير القديسين لكل يوم', 8: 'العبارات المتكررة مع كل قراءة', 9: 'مردات الأيام والأعياد والقديسين والمناسبات', 10: 'رفع البخور والقداسات والقسمة والبصخة', 11: 'السواعي ونصف الليل والصلوات الخاصة', 12: 'طرحا كل يوم بلحن آدام وبلحن واطس' };
   class Library extends Screen {
     constructor() { super(); this.state = { i: 0, f: '', open: false }; }
     renderVals() {
       const s = this.state, L = App.meta.lib, X = L[s.i], days = (n) => (X.no === 4 || X.no === 6 ? (n === 2 ? 'جزآن' : n + ' أجزاء') : n === 2 ? 'يومان' : n < 11 ? n + ' أيام' : n + ' يومًا'), read = (f, b) => () => { App.file(f, b); App.go('Reader', {}); }, c0 = { bg: '#F1F5F9', fg: '#14202E' };
       const open = ([no, n], k) => {
         if (X.no === 7) return { n, c: 'افتح', pick: () => App.go('Synaxar', { m: k, d: 0 }) };
+        if (X.no === 12) return { n, c: 'افتح', pick: () => App.go('Difnar', { m: k, d: 0 }) };
         if (X.no === 11) return { n, c: 'افتح', pick: () => App.go('Agpeya', { h: k }) };
         if (X.no === 10) return { n, c: 'افتح', pick: () => (k < 5 ? App.go('Prayers', { s: ['inc', 'bas', 'gre', 'cyr', 'fra'][k] }) : k === 5 ? App.go('Pascha', { v: 'p' }) : App.go('Occasions', { s: [0, 3, 4][k - 6] })) };
         const f = no ? X.no + '.' + no : String(X.no), m = App.meta.files[f].b.length; return { n, c: m === 1 ? 'افتح' : days(m), pick: m === 1 ? read(f, 0) : () => { this.setState({ f }); if (App.small()) App.top(); } };
@@ -169,7 +194,7 @@
     ask(o) { Object.assign(this.state, o || {}); const { q, s } = this.state; this.no++; this.w.postMessage({ no: this.no, q: Array.from(q).map(one).join('').replace(/\s+/g, ' ').trim(), s }); this.setState({ busy: true }); }
     enter() { const q = document.getElementById('q'); if (q && App.desk()) q.focus(); }
     arrive(o) { if (o.q !== undefined) this.ask({ q: o.q, s: '' }); }
-    goTo(t) { const [k, a, b, c, d] = t; if (k === 'B') App.go('Bible', { b: a, c: b, v: c }); else if (k === 'S') App.go('Synaxar', { m: a, d: b, i: c }); else if (k === 'P') App.go('Prayers', { s: a, i: b }); else if (k === 'H') App.go('Pascha', { v: 'p', i: a }); else if (k === 'O') App.go('Occasions', { s: a, i: b }); else if (k === 'A') App.go('Agpeya', { h: a, i: b }); else { App.place(this.state.r.F[a], b, c, d); App.go('Reader', {}); } }
+    goTo(t) { const [k, a, b, c, d] = t; if (k === 'B') App.go('Bible', { b: a, c: b, v: c }); else if (k === 'S') App.go('Synaxar', { m: a, d: b, i: c }); else if (k === 'D') App.go('Difnar', { m: a, d: b, i: c }); else if (k === 'P') App.go('Prayers', { s: a, i: b }); else if (k === 'H') App.go('Pascha', { v: 'p', i: a }); else if (k === 'O') App.go('Occasions', { s: a, i: b }); else if (k === 'A') App.go('Agpeya', { h: a, i: b }); else { App.place(this.state.r.F[a], b, c, d); App.go('Reader', {}); } }
     renderVals() {
       const s = this.state, r = s.r, more = (x) => (x === 1 ? 'وموضع آخر' : x === 2 ? 'وموضعان آخران' : x < 11 ? 'و' + x + ' مواضع أخرى' : x < 100 ? 'و' + x + ' موضعًا آخر' : 'و' + x + ' موضع آخر'), key = nz(s.q), mk = (k, t, c) => ({ t, c, on: s.s === k, bg: s.s === k ? '#17406D' : 'transparent', fg: s.s === k ? '#ffffff' : '#14202E', pick: () => this.ask({ s: k }) });
       const label = (f, b, i) => { const x = App.meta.files[f].b[b]; return C.clean(x[0]) + (x[1][i] ? ' (' + x[1][i] + ')' : ''); }, ok = r && r.q.length > 1;
@@ -210,5 +235,5 @@
     back() { App.shut(); }
     renderVals() { const k = App.system(); return { on: k === 'ios' ? 'على iPhone وiPad' : k === 'android' ? 'على هاتف أو تابلت Android' : 'على الكمبيوتر', steps: STEPS[k].map((t, i) => ({ t, n: i + 1 })), net: App.netText(), close: () => App.closeOver() }; }
   }
-  Object.assign(App.screens, { Install, Bible, Synaxar, Prayers, Agpeya, Library, Pascha, Occasions, Search, About });
+  Object.assign(App.screens, { Install, Bible, Synaxar, Difnar, Prayers, Agpeya, Library, Pascha, Occasions, Search, About });
 })();
