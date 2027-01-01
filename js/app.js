@@ -2,7 +2,7 @@
    the address and the back button, the start-up picture, and the copy kept on the device for work without the internet. */
 (function () {
   'use strict';
-  const Q = new URLSearchParams(location.search), C = window.Cal, $ = (i) => document.getElementById(i), B = document.body.classList;
+  const TITLE = document.title, Q = new URLSearchParams(location.search), C = window.Cal, $ = (i) => document.getElementById(i), B = document.body.classList;
   const NAV = [['القراءة', [['Main', 'اليوم', '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M12 12v6M9.5 14.5h5"/>'], ['Reader', 'القراءات', '<path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/>'], ['Calendar', 'التقويم', '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7.5 13h1M11.5 13h1M15.5 13h1M7.5 17h1M11.5 17h1"/>']]],
     ['الكتب', [['Bible', 'الكتاب المقدس', '<path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M4 18.5a2 2 0 0 1 2-1.5h13M12 6v7M9.5 8.500h5"/>'], ['Synaxar', 'السنكسار', '<circle cx="12" cy="9" r="3"/><path d="M6.5 21c0-4 2.200-6 5.500-6s5.500 2 5.500 6"/><path d="M6 9a6 6 0 0 1 12 0"/>'], ['Difnar', 'الدفنار', '<path d="M9 17.500V5l10-2v12.500"/><path d="M9 9l10-2"/><circle cx="6.5" cy="17.500" r="2.5"/><circle cx="16.500" cy="15.500" r="2.5"/>'], ['Prayers', 'الخولاجي', '<path d="M12 3v18M7 8h10"/><path d="M12 3l-1.5 1.5M12 3l1.5 1.5M7 8l1.5-1.5M7 8l1.5 1.5M17 8l-1.5-1.5M17 8l-1.5 1.5"/>'], ['Agpeya', 'الأجبية', '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v4M4.6 9.6l2.2 2.2M19.4 9.6l-2.2 2.2"/>'], ['Library', 'المكتبة', '<path d="M5 4h4v16H5zM9 4h4v16H9z"/><path d="M14.5 5.2l3.8-1 3.9 15-3.8 1z"/>']]],
     ['مواسم الكنيسة', [['Pascha', 'أسبوع الآلام', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'], ['Occasions', 'المناسبات', '<path d="M12 3c3.2 4 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0C6.5 9.6 8.8 7 12 3z"/><path d="M4 21h16"/>']]],
@@ -116,7 +116,7 @@
   // puts a page in its place
   function open(name) {
     const s = App.screen(name); if (now && now !== s) { now.close(); if (now.leave) now.leave(); } const again = now === s; now = s; App.name = name; App.tools(false);
-    const full = name === 'Present'; B.toggle('alone', full); $('where').textContent = NAMES[name]; document.title = name === 'Main' ? 'القطمارس القبطي' : NAMES[name] + ' - القطمارس القبطي';
+    const full = name === 'Present'; B.toggle('alone', full); $('where').textContent = NAMES[name]; document.title = name === 'Main' ? TITLE : NAMES[name] + ' - القطمارس القبطي';
     document.querySelectorAll('nav a, #tabs a').forEach((a) => (a.dataset.go === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'))); $('tmenu').classList.toggle('in', !TABS.includes(name));
     box = $(full ? 'stage' : 'main'); if (again) s.draw(); else { box.scrollTop = 0; s.open(box); if (s.enter) s.enter(); }
   }
